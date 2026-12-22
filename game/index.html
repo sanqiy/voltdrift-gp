@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOLTDRIFT GP — drift to charge, discharge to pass</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141a2e'/%3E%3Cpath d='M18 3 7 18h6l-3 11L23 13h-7z' fill='%23ffd23e'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#141a2e; --paper:#f4f1e6; --volt:#ffd23e; --arc:#7ee8fa; --hot:#ff5d47;
+    --panel:rgba(16,20,38,.88); --line:rgba(244,241,230,.22);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0b0f1e;color:var(--paper);
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;overflow:hidden}
+  #wrap{position:fixed;inset:0;display:grid;place-items:center;
+    background:radial-gradient(120% 90% at 50% 0%,#1d2748 0%,#0b0f1e 62%)}
+  canvas{display:block;width:min(100vw,177.78vh);height:min(56.25vw,100vh);
+    box-shadow:0 24px 80px rgba(0,0,0,.55);border-radius:6px;background:#20301f;cursor:pointer}
+  #fallback{position:absolute;max-width:34rem;padding:1rem 1.25rem;border:1px solid var(--line);
+    border-radius:12px;background:var(--panel);line-height:1.5}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="VOLTDRIFT GP kart racing game"></canvas>
+  <div id="fallback" hidden>
+    <strong>VOLTDRIFT GP</strong> needs JavaScript and a desktop browser.
+    Drift to charge your Volt meter, release to discharge past 7 rivals over
+    12 tracks in 4 cups, with 6 items and 3 laps per race.
+  </div>
+</div>
+<script src="src/data.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
